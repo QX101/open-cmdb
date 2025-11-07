@@ -19,7 +19,8 @@ pymysql.install_as_MySQLdb()
 # 本机的ssh免密用户
 LOCAL_SSH_USER = 'usera'
 KEY_FILE = '/home/{}/.ssh/id_rsa'.format(LOCAL_SSH_USER)
-if not os.path.isfile(KEY_FILE):
+# 仅在Linux系统上检查SSH密钥
+if os.name != 'nt' and not os.path.isfile(KEY_FILE):
     print('用户{}的秘钥不存在，请提前生成'.format(LOCAL_SSH_USER))
     os._exit(1)
 
@@ -247,6 +248,11 @@ LDAP = {
     'port': 389  # LDAP端口
 }
 
+# Redis配置
+REDIS_HOST = 'localhost'
+REDIS_PORT = 6379
+REDIS_DB = 0
+REDIS_PASSWORD = ''
 
 TMP_DIR = os.path.join(BASE_DIR, 'tmp')
 
